@@ -49,7 +49,7 @@ theorem sqrt_prime_irrational_nat
     -- Set shorthand for gcd
     set g := m.gcd n
 
-    --Note that it is positive
+    -- Note that it is positive
     have hg : g > 0 := Nat.gcd_pos_of_pos_right m npos
 
     -- Cancel g^2 to get m'^2 = p * n'^2
@@ -113,7 +113,7 @@ theorem sqrt_prime_irrational_div
     -- Square
     rw [Real.sqrt_eq_iff_eq_sq lhs_nonneg rhs_nonneg] at h
 
-    -- Multiply by the deonminator
+    -- Multiply by the denominator
     field_simp at h
 
     -- Move the equation from ℝ to ℕ
@@ -156,7 +156,7 @@ theorem sqrt_prime_irrational
         exact h
 
     | Int.negSucc m, Int.ofNat n =>
-      -- Impossible because a negative dividied by a positive is negative
+      -- Impossible because a negative divided by a positive is negative
       simp at h
       have : (-(1 : ℝ) + -↑m) / ↑n ≤ 0 := by
         rw [← neg_add_rev, neg_div, neg_nonpos]
@@ -167,7 +167,7 @@ theorem sqrt_prime_irrational
       contradiction
 
     | Int.ofNat m, Int.negSucc n =>
-      -- Impossible because a positive dividied by a negative is negative
+      -- Impossible because a positive divided by a negative is negative
       simp at h
       have : (↑m : ℝ) / (-1 + -↑n) ≤ 0 := by
         rw [← neg_add_rev, div_neg, neg_nonpos]

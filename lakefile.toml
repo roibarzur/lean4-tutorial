@@ -3,8 +3,8 @@ defaultTargets = ["examples"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
-autoImplicit = false
-relaxedAutoImplicit = false
+autoImplicit = true
+relaxedAutoImplicit = true
 
 [[require]]
 name = "mathlib"

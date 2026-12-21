@@ -39,8 +39,6 @@ def Weekday.previous : Weekday → Weekday
   | friday    => thursday
   | saturday  => friday
 
-/- Proving theorems using tactics -/
-
 theorem Weekday.next_previous (d : Weekday) : d.next.previous = d :=
   match d with
   | sunday    => rfl
@@ -50,6 +48,8 @@ theorem Weekday.next_previous (d : Weekday) : d.next.previous = d :=
   | thursday  => rfl
   | friday    => rfl
   | saturday  => rfl
+
+/- Proving theorems using tactics -/
 
 theorem Weekday.next_previous' (d : Weekday) : d.next.previous = d := by -- switch to tactic mode
   cases d -- Creates 7 goals

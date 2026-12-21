@@ -16,4 +16,4 @@ theorem tst : (xs ++ mk_symm ys).reverse = mk_symm ys ++ xs.reverse := by
   simp
 
 #print tst
--- Lean auto_reverse_mk_symm, and List.reverse_append
+-- Lean used auto_reverse_mk_symm and List.reverse_append
