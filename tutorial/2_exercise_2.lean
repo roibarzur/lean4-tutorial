@@ -20,8 +20,5 @@ example (n : ℕ) : n.factorial + 1 > 1 := by
 example (x y : ℝ) (h₁ : x ≤ y) (h₂ : y ≤ 3) : x ≤ 5 := by
   sorry
 
-example (x : ℝ) (h : 2 * x + 1 = 7) : x = 3 := by
-  sorry
-
 example (n : ℕ) : n.factorial + 2 ≥ 3 := by
   sorry

@@ -25,11 +25,5 @@ example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m) := by
 example : Even 6 := by
   sorry
 
-example : ∃ n : ℕ, n * n = 49 := by
-  sorry
-
 example {n : ℕ} (hn : Even n) : Even (n + 2) := by
-  sorry
-
-example {n m : ℕ} (hn : Even n) : Even (n * m) := by
   sorry

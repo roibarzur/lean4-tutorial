@@ -24,9 +24,6 @@ example (p q : Prop) : p ∧ q → p := by
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (p q : Prop) : p → q → p := by
-  sorry
-
 example (p q r : Prop) : (p → q) → (q → r) → p → r := by
   sorry
 

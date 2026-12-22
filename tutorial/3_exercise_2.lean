@@ -27,11 +27,5 @@ example : (7 : ℝ) / 2 > 3 := by
 example (a b : ℝ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
   sorry
 
-example : (2 : ℕ) ^ 10 = 1024 := by
-  sorry
-
-example (x y : ℝ) : 0 ≤ x ^ 2 + y ^ 2 := by
-  sorry
-
 example (x y z : ℝ) (h₁ : x ≤ y) (h₂ : y < z) : x < z := by
   sorry

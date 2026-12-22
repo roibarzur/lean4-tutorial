@@ -27,14 +27,6 @@ def factorial (n : Nat) : Nat :=
 
 example : factorial 5 = 120 := by sorry
 
--- The number of elements in a list.
-def len {α : Type} (xs : List α) : Nat :=
-  match xs with
-  | [] => sorry
-  | _ :: rest => sorry
-
-example : len [7, 8, 9] = 3 := by sorry
-
 -- Apply `f` to `a`, `n` times.
 def applyN (f : Nat → Nat) (n : Nat) (a : Nat) : Nat :=
   match n with

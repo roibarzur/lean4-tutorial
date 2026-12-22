@@ -38,22 +38,39 @@ instance : Mergeable Stats where
     intro a
     simp [Stats.join]
 
+-- Booleans are merged with "and". For a small type, the laws are proved by checking every case.
+instance : Mergeable Bool where
+  neutral := true
+  merge a b := a && b
+  merge_assoc := by
+    intro a b c
+    cases a <;> cases b <;> cases c <;> rfl
+  neutral_merge := by
+    intro a
+    cases a <;> rfl
+  merge_neutral := by
+    intro a
+    cases a <;> rfl
+
 /- Exercises: replace each `sorry` -/
 
--- Booleans are merged with "or", written `a || b`.
-instance : Mergeable Bool where
+-- Vectors in the plane are merged by adding them coordinate by coordinate.
+structure Vec where
+  x : Nat
+  y : Nat
+
+instance : Mergeable Vec where
   neutral := sorry
   merge a b := sorry
   merge_assoc := by sorry
   neutral_merge := by sorry
   merge_neutral := by sorry
 
--- Vectors in the plane are merged by adding them coordinate by coordinate.
-structure Vec where
-  x : Int
-  y : Int
+-- Two alarms are merged into one that rings when either of them rings.
+inductive Alarm where
+  | quiet | ringing
 
-instance : Mergeable Vec where
+instance : Mergeable Alarm where
   neutral := sorry
   merge a b := sorry
   merge_assoc := by sorry

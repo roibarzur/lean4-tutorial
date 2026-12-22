@@ -23,6 +23,3 @@ example (p q : Prop) : p → p ∨ q := by
 
 example (p q : Prop) : p ∨ q → q ∨ p := by
   sorry
-
-example (p q r : Prop) : p ∨ q → (p → r) → (q → r) → r := by
-  sorry

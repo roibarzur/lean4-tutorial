@@ -36,6 +36,3 @@ example : Even 6 :=
 
 example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m + 2) := by
   sorry
-
-example (f : ℕ → ℕ) (hf : ∀ k, Even (f k)) : Even (f 1 + f 2) := by
-  sorry

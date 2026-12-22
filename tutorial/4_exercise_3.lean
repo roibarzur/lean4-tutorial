@@ -33,12 +33,3 @@ def Point.swap (q : Point) : Point :=
   sorry
 
 example (q : Point) : q.swap.swap = q := by sorry
-
-structure Rectangle where
-  width : Nat
-  height : Nat
-
-def Rectangle.area (r : Rectangle) : Nat :=
-  sorry
-
-example : Rectangle.area { width := 3, height := 4 } = 12 := by sorry
