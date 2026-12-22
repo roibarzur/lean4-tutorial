@@ -1,19 +1,20 @@
-/- Exercise 1.1: rewriting with `rw` -/
+/- Exercise 1.1: rewriting with `rw`, finishing with `ring` -/
 
-/- Worked examples -/
+module
 
-example (f : Nat → Nat) (k : Nat) (h₁ : f 0 = 0) (h₂ : k = 0) : f k = 0 := by
-  rw [h₂] -- replace k with 0
-  rw [h₁] -- replace f 0 with 0
+import Mathlib
 
--- Several rewrites can go in one list. `←` rewrites from right to left.
-example (f : Nat → Nat) (a b : Nat) (h₁ : a = b) (h₂ : f a = 0) : f b = 0 := by
-  rw [← h₁, h₂]
+/- From the demo -/
+
+example (n m rn rm : ℕ) (hrn : n = rn + rn) (hrm : m = rm + rm) :
+    n + m = rn + rm + (rn + rm) := by
+  rw [hrn, hrm]
+  ring
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c := by
+example (a b c : ℕ) (h₁ : a = b) (h₂ : b = c) : a = c := by
   sorry
 
-example (f : Nat → Nat) (a b : Nat) (h₁ : b = a) (h₂ : f b = 5) : f a = 5 := by
+example (n k : ℕ) (h : n = 2 * k) : n + n = 4 * k := by
   sorry

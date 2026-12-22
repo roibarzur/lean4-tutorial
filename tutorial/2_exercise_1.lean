@@ -1,31 +1,19 @@
-/- Exercise 2.1: "implies" and "and" -/
+/- Exercise 2.1: `intro`, `use`, `have` and `linarith` -/
 
-/- Worked examples -/
+module
 
--- `intro` assumes the left side of an implication. `constructor` splits an "and" goal in two.
-example (p q : Prop) : p → q → p ∧ q ∧ p := by
-  intro hp hq
-  constructor
-  · exact hp
-  · constructor
-    · exact hq
-    · exact hp
+import Mathlib
 
--- `apply` uses an implication backwards: to prove `q` it is enough to prove `p`.
-example (p q : Prop) (hpq : p → q) (hp : p) : q := by
-  apply hpq
-  exact hp
+/- From the demo -/
 
--- `obtain` unpacks an "and" hypothesis into its two parts.
-example (p q : Prop) : p ∧ q → p := by
-  intro h
-  obtain ⟨hp, hq⟩ := h
-  exact hp
+example (n : ℕ) : n.factorial + 1 ≠ 1 := by
+  have := Nat.factorial_pos n
+  linarith
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (p q r : Prop) : (p → q) → (q → r) → p → r := by
+example : ∀ (n : ℕ), ∃ (m : ℕ), m > n := by
   sorry
 
-example (p q : Prop) : p ∧ q → q ∧ p := by
+example (n : ℕ) : n.factorial + 2 ≥ 3 := by
   sorry

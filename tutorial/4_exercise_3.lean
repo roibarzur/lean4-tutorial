@@ -1,35 +1,33 @@
-/- Exercise 4.3: structures -/
+/- Exercise 4.3: theorems that hold for every instance -/
 
-/- Worked example -/
+/- From the demo -/
 
-structure Point where
-  x : Int := 0
-  y : Int := 0
+class Mergeable (α : Type) where
+  neutral : α
+  merge : α → α → α
+  merge_assoc : ∀ a b c : α, merge (merge a b) c = merge a (merge b c)
+  neutral_merge : ∀ a : α, merge neutral a = a
+  merge_neutral : ∀ a : α, merge a neutral = a
 
-#eval { x := 10, y := 20 : Point }
+open Mergeable
 
-def p : Point := { y := 20 }
+def reduce {α : Type} [Mergeable α] : List α → α
+  | [] => neutral
+  | x :: xs => merge x (reduce xs)
 
-#eval p.x
--- 0
-#eval { p with x := 5 }
--- { x := 5, y := 20 }
+theorem reduce_append {α : Type} [Mergeable α] (xs ys : List α) :
+    reduce (xs ++ ys) = merge (reduce xs) (reduce ys) := by
+  induction xs with
+  | nil =>
+    simp [reduce, neutral_merge]
+  | cons x xs ih =>
+    simp [reduce, ih, merge_assoc]
 
-def Point.double (q : Point) : Point :=
-  { x := 2 * q.x, y := 2 * q.y }
+/- Exercises: replace each `sorry` with a proof -/
 
-example : (Point.double { x := 1, y := 2 }).y = 4 := rfl
-
-/- Exercises: fill in each definition, then replace `by sorry` with `rfl` -/
-
--- Add two points coordinate by coordinate.
-def Point.add (a b : Point) : Point :=
+example {α : Type} [Mergeable α] (a : α) : reduce [a] = a := by
   sorry
 
-example : (Point.add { x := 1, y := 2 } { x := 10, y := 20 }).x = 11 := by sorry
-
--- Exchange the two coordinates.
-def Point.swap (q : Point) : Point :=
+example {α : Type} [Mergeable α] (xs : List α) (a : α) :
+    reduce (xs ++ [a]) = merge (reduce xs) a := by
   sorry
-
-example (q : Point) : q.swap.swap = q := by sorry

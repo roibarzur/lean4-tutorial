@@ -1,24 +1,22 @@
-/- Exercise 2.2: intermediate facts with `have`, and `linarith` -/
+/- Exercise 2.2: proof by contradiction -/
 
 module
 
 import Mathlib
 
-/- Worked examples -/
+/- From the demo -/
 
--- `linarith` proves a linear inequality from the hypotheses.
-example (a b : ℕ) (h : a ≤ b) : a < b + 1 := by
-  linarith
-
--- `have` states an intermediate fact. Here it comes from a library lemma.
-example (n : ℕ) : n.factorial + 1 > 1 := by
-  have h : n.factorial > 0 := Nat.factorial_pos n
-  linarith
+example (p n : ℕ) (hp : Nat.Prime p) (h1 : p ∣ n.factorial) (h2 : p ∣ n.factorial + 1) :
+    p > n := by
+  by_contra! h
+  have : p ∣ 1 := (Nat.dvd_add_right h1).mp h2
+  have : ¬ p ∣ 1 := hp.not_dvd_one
+  contradiction
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (x y : ℝ) (h₁ : x ≤ y) (h₂ : y ≤ 3) : x ≤ 5 := by
+example (p q : Prop) (hp : p) (hnp : ¬ p) : q := by
   sorry
 
-example (n : ℕ) : n.factorial + 2 ≥ 3 := by
+example (a b : ℕ) (h : a ≤ b) : ¬ b < a := by
   sorry

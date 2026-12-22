@@ -1,45 +1,33 @@
-/- Exercise 4.1: defining a function by cases, and proving by cases -/
+/- Exercise 4.1: structures and functions -/
 
-/- Worked example -/
+/- From the demo -/
 
-inductive Weekday where
-  | sunday | monday | tuesday | wednesday
-  | thursday | friday | saturday
+structure Stats where
+  count : Nat
+  total : Nat
+deriving Repr
 
-open Weekday
+def Stats.join (a b : Stats) : Stats :=
+  { count := a.count + b.count, total := a.total + b.total }
 
-def Weekday.next : Weekday → Weekday
-  | sunday    => monday
-  | monday    => tuesday
-  | tuesday   => wednesday
-  | wednesday => thursday
-  | thursday  => friday
-  | friday    => saturday
-  | saturday  => sunday
+def sumAll : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + sumAll xs
 
-def Weekday.previous : Weekday → Weekday
-  | sunday    => saturday
-  | monday    => sunday
-  | tuesday   => monday
-  | wednesday => tuesday
-  | thursday  => wednesday
-  | friday    => thursday
-  | saturday  => friday
+example : sumAll [1, 2, 3] = 6 := by
+  simp [sumAll]
 
-theorem Weekday.next_previous (d : Weekday) : d.next.previous = d := by
-  cases d <;> rfl -- one goal per day, each closed by `rfl`
+/- Exercises: fill in each definition, then replace `by sorry` with a proof -/
 
-/- Exercises: replace each `sorry` -/
-
-theorem Weekday.previous_next (d : Weekday) : d.previous.next = d := by
+-- Add one more sample `x` to a summary.
+def Stats.addSample (s : Stats) (x : Nat) : Stats :=
   sorry
 
-inductive Light where
-  | red | yellow | green
+example : (Stats.addSample { count := 2, total := 10 } 5).total = 15 := by sorry
 
--- The usual cycle: red, then green, then yellow, then red again.
-def Light.next (l : Light) : Light :=
-  sorry
+-- The number of elements in a list.
+def len : List Nat → Nat
+  | [] => sorry
+  | _ :: xs => sorry
 
-example (l : Light) : l.next.next.next = l := by
-  sorry
+example : len [7, 8, 9] = 3 := by sorry

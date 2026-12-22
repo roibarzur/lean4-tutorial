@@ -1,30 +1,24 @@
-/- Exercise 3.1: the simplifier `simp` -/
+/- Exercise 3.1: rewriting in a hypothesis, and rewriting right to left -/
 
-/- Worked examples -/
+module
 
-example (x y z : Nat) : (x + 0) * (0 + y * 1 + z * 0) = x * y := by
-  simp
+import Mathlib
 
--- `simp at h` simplifies a hypothesis instead of the goal.
-example (p : Nat → Prop) (x y z : Nat) (h : p ((x + 0) * (0 + y * 1 + z * 0))) :
-    p (x * y) := by
-  simp at h
+/- From the demo -/
+
+example (p n : ℕ) (hpn2 : p ∣ n ^ 2) (h : p ∣ n * n → p ∣ n) : p ∣ n := by
+  rw [pow_two] at hpn2
+  apply h
+  exact hpn2
+
+example (p n g : ℕ) (hg : g = p) (h : g ∣ n) : p ∣ n := by
+  rw [← hg]
   exact h
-
-def f (m n : Nat) : Nat :=
-  m + n + m
-
--- `simp [f]` also unfolds the definition `f`, and `simp [h]` also rewrites with `h`.
-example (m n : Nat) (h : n = 1) (h' : 0 = m) : f m n = n := by
-  simp [h, ← h', f]
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (p : Nat → Prop) (x : Nat) (h : p (x * 1 + 0)) : p x := by
+example (p n : ℕ) (hpn2 : p ∣ n ^ 2) : p ∣ n * n := by
   sorry
 
-def double (n : Nat) : Nat :=
-  n + n
-
-example (n : Nat) (h : n = 2) : double n = 4 := by
+example (f : ℕ → ℕ) (a b : ℕ) (h₁ : a = b) (h₂ : f a = 0) : f b = 0 := by
   sorry

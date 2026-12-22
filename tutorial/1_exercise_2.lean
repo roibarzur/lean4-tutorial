@@ -1,20 +1,18 @@
-/- Exercise 1.2: "there exists" -/
+/- Exercise 1.2: "there exists" with `use` and `obtain` -/
 
 module
 
 import Mathlib
 
-/- Worked examples (from the demo) -/
+/- From the demo -/
 
--- To prove "there exists", give the witness with `use`.
 example : Even 2 := by
-  unfold Even -- the goal becomes: ∃ r, 2 = r + r
+  unfold Even
   use 1
 
--- To use a "there exists" hypothesis, unpack it with `obtain`.
 example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m) := by
   unfold Even at *
-  obtain ⟨rn, hrn⟩ := hn -- rn is the witness, and hrn : n = rn + rn
+  obtain ⟨rn, hrn⟩ := hn
   obtain ⟨rm, hrm⟩ := hm
   use rn + rm
   rw [hrn, hrm]

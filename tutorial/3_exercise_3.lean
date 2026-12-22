@@ -1,25 +1,25 @@
-/- Exercise 3.3 (stretch): "or" with `left`, `right` and case splits -/
+/- Exercise 3.3: `positivity`, and splitting an "or" into cases -/
 
-/- Worked example -/
+module
 
-example (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨ (p ∧ r) := by
-  intro h
-  obtain ⟨hp, hqr⟩ := h
-  -- split into the two cases of `q ∨ r`
-  obtain hq | hr := hqr
-  · left
-    constructor
-    · exact hp
-    · exact hq
-  · right
-    constructor
-    · exact hp
-    · exact hr
+import Mathlib
+
+/- From the demo -/
+
+example (m n : ℕ) : (↑m : ℝ) / ↑n ≥ 0 := by
+  positivity
+
+example (p n g : ℕ) (h1 : 1 ∣ n) (hp : p ∣ n) (h : g = 1 ∨ g = p) : g ∣ n := by
+  rcases h with (hg | hg)
+  · rw [hg]
+    exact h1
+  · rw [hg]
+    exact hp
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (p q : Prop) : p → p ∨ q := by
+example (p : ℕ) : (↑p : ℝ) ≥ 0 := by
   sorry
 
-example (p q : Prop) : p ∨ q → q ∨ p := by
+example (p g : ℕ) (hp : p > 0) (h : g = 1 ∨ g = p) : g > 0 := by
   sorry

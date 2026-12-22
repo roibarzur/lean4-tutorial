@@ -1,31 +1,31 @@
-/- Exercise 3.2: tactics that finish a goal in one step -/
+/- Exercise 3.2: divisibility, and reusing a lemma -/
 
 module
 
 import Mathlib
 
-/- Worked examples -/
+/- From the demo -/
 
--- `ring` proves equalities that follow from the rules of arithmetic.
-example (a b : ℕ) : (a + b) * 2 = 2 * a + 2 * b := by
-  ring
+lemma dvd_of_dvd_square {p : ℕ} (hp : Nat.Prime p) {n : ℕ} (hpn2 : p ∣ n ^ 2) : p ∣ n := by
+  rw [pow_two] at hpn2
+  have gcd_dvd_p := Nat.gcd_dvd_left p n
+  rcases Nat.Prime.eq_one_or_self_of_dvd hp _ gcd_dvd_p with (hg | hg)
+  · rw [← one_mul n, ← hg, ← Nat.gcd_mul_right]
+    apply Nat.dvd_gcd
+    · apply dvd_mul_right
+    · exact hpn2
+  · rw [← hg]
+    apply Nat.gcd_dvd_right
 
--- `linarith` proves linear inequalities from the hypotheses.
-example (x : ℝ) (h : x > 2) : x + 1 > 3 := by
-  linarith
-
--- `positivity` proves that an expression is positive or nonnegative.
-example (x : ℝ) : x ^ 2 + 1 > 0 := by
-  positivity
-
--- `norm_num` proves facts about concrete numbers.
-example : (7 : ℝ) / 2 > 3 := by
-  norm_num
+example (p m' n' : ℕ) (hp : Nat.Prime p) (h_reduced : m' ^ 2 = p * n' ^ 2) : p ∣ m' := by
+  have hpm2 : p ∣ m' ^ 2 := ⟨n' ^ 2, h_reduced⟩
+  have hpm : p ∣ m' := dvd_of_dvd_square hp hpm2
+  exact hpm
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (a b : ℝ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
+example (p m k : ℕ) (h : m = p * k) : p ∣ m := by
   sorry
 
-example (x y z : ℝ) (h₁ : x ≤ y) (h₂ : y < z) : x < z := by
+example (p n k : ℕ) (hp : Nat.Prime p) (h : n ^ 2 = p * k) : p ∣ n := by
   sorry

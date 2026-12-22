@@ -1,36 +1,46 @@
-/- Exercise 4.2: recursive functions, and functions as arguments -/
+/- Exercise 4.2: an instance of a class -/
 
-/- Worked examples -/
+/- From the demo -/
 
-def fib (n : Nat) : Nat :=
-  match n with
-  | 0 => 1
-  | 1 => 1
-  | n+2 => fib (n+1) + fib n
+class Mergeable (α : Type) where
+  neutral : α
+  merge : α → α → α
+  merge_assoc : ∀ a b c : α, merge (merge a b) c = merge a (merge b c)
+  neutral_merge : ∀ a : α, merge neutral a = a
+  merge_neutral : ∀ a : α, merge a neutral = a
 
-example : fib 5 = 8 := rfl
+open Mergeable
 
--- A function can take another function as an argument.
-def twice (f : Nat → Nat) (a : Nat) :=
-  f (f a)
+structure Stats where
+  count : Nat
+  total : Nat
 
--- `(· + 2)` is syntax sugar for `(fun x => x + 2)`.
-example : twice (· + 2) 10 = 14 := rfl
+def Stats.join (a b : Stats) : Stats :=
+  { count := a.count + b.count, total := a.total + b.total }
 
-/- Exercises: fill in each definition, then replace `by sorry` with `rfl` -/
+instance : Mergeable Stats where
+  neutral := { count := 0, total := 0 }
+  merge := Stats.join
+  merge_assoc := by
+    intro a b c
+    simp [Stats.join, Nat.add_assoc]
+  neutral_merge := by
+    intro a
+    simp [Stats.join]
+  merge_neutral := by
+    intro a
+    simp [Stats.join]
 
--- factorial 5 = 5 * 4 * 3 * 2 * 1
-def factorial (n : Nat) : Nat :=
-  match n with
-  | 0 => sorry
-  | n+1 => sorry
+/- Exercise: replace each `sorry` -/
 
-example : factorial 5 = 120 := by sorry
+-- Vectors in the plane are merged by adding them coordinate by coordinate.
+structure Vec where
+  x : Nat
+  y : Nat
 
--- Apply `f` to `a`, `n` times.
-def applyN (f : Nat → Nat) (n : Nat) (a : Nat) : Nat :=
-  match n with
-  | 0 => sorry
-  | n+1 => sorry
-
-example : applyN (· + 2) 3 10 = 16 := by sorry
+instance : Mergeable Vec where
+  neutral := sorry
+  merge a b := sorry
+  merge_assoc := by sorry
+  neutral_merge := by sorry
+  merge_neutral := by sorry
