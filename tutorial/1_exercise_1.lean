@@ -8,7 +8,11 @@ import Mathlib
 
 example (n m rn rm : ℕ) (hrn : n = rn + rn) (hrm : m = rm + rm) :
     n + m = rn + rm + (rn + rm) := by
+  -- `rw [h]` uses an equation `h : a = b` to replace `a` by `b` in the goal.
+  -- Here it replaces n by rn + rn, and then m by rm + rm
   rw [hrn, hrm]
+
+  -- `ring` proves an equality that follows from the rules of arithmetic
   ring
 
 /- Exercises: replace each `sorry` with a proof -/

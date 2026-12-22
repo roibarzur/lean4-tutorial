@@ -6,6 +6,10 @@ import Mathlib
 
 /- From the demo -/
 
+-- Once proved, the theorem can be used like any library lemma:
+-- `apply infinite_primes` proves a goal of the same shape, for any n.
+-- The last three lines of its proof are a pattern worth reusing:
+-- derive a fact, derive its opposite, then `contradiction`
 theorem infinite_primes : ∀ (n : ℕ), ∃ (p : ℕ), Nat.Prime p ∧ p > n := by
   intro n
   set p : ℕ := Nat.minFac (n.factorial + 1)
