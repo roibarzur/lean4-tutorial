@@ -1,12 +1,12 @@
 /- Well-founded recursion -/
 
-def ack : Nat → Nat → Nat
+def ack' : Nat → Nat → Nat
   | 0,   y   => y+1
-  | x+1, 0   => ack x 1
-  | x+1, y+1 => ack x (ack (x+1) y)
+  | x+1, 0   => ack' x 1
+  | x+1, y+1 => ack' x (ack' (x+1) y)
 termination_by x y => (x, y)
 
-def sum (a : Array Int) : Int :=
+def sum' (a : Array Int) : Int :=
   let rec go (i : Nat) :=
      if _ : i < a.size then
         a[i] + go (i+1)
@@ -16,7 +16,7 @@ def sum (a : Array Int) : Int :=
   go 0
 
 set_option pp.proofs true
-#print sum.go
+#print sum'.go
 /-
 def sum.go : Array Int → Nat → Int :=
 fun a =>
