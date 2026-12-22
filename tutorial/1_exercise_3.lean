@@ -21,17 +21,18 @@ lemma even_two' : Even 2 := by
 /- Worked examples -/
 
 -- A lemma is a function: give it proofs of its hypotheses and it returns a proof of its conclusion.
-example : Even 4 := even_of_even_add_even even_two' even_two'
+example : Even 4 := by
+  exact even_of_even_add_even even_two' even_two'
 
--- `apply` does the same inside a tactic proof. The hypotheses of the lemma become the new goals.
+-- `apply` works backwards: the hypotheses of the lemma become the new goals.
 example {n : ℕ} (hn : Even n) : Even (n + 2) := by
   apply even_of_even_add_even
   · exact hn
   · exact even_two'
 
-/- Exercises: replace each `sorry` with a proof -/
+/- Exercises: prove each statement using the two lemmas from the demo, without unfolding `Even` -/
 
-example : Even 6 :=
+example : Even 6 := by
   sorry
 
 example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m + 2) := by
