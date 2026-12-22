@@ -1,5 +1,5 @@
 name = "examples"
-defaultTargets = ["examples"]
+defaultTargets = ["tutorial"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -12,4 +12,5 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.35.0"
 
 [[lean_lib]]
-name = "examples"
+name = "tutorial"
+globs = ["tutorial.+"]
