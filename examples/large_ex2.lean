@@ -1,5 +1,7 @@
 /- Larger examples -/
 
+module
+
 import Mathlib
 
 #check Nat.Prime 3
