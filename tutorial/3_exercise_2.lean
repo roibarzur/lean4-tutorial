@@ -22,22 +22,16 @@ example (x : ℝ) : x ^ 2 + 1 > 0 := by
 example : (7 : ℝ) / 2 > 3 := by
   norm_num
 
-/- Exercises: each goal is closed by one of the four tactics above -/
+/- Exercises: replace each `sorry` with a proof -/
 
 example (a b : ℝ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
   sorry
 
-example : (3 : ℝ) / 4 + 1 / 4 = 1 := by
+example : (2 : ℕ) ^ 10 = 1024 := by
   sorry
 
 example (x y : ℝ) : 0 ≤ x ^ 2 + y ^ 2 := by
   sorry
 
 example (x y z : ℝ) (h₁ : x ≤ y) (h₂ : y < z) : x < z := by
-  sorry
-
-example (n : ℕ) : n * (n + 1) = n ^ 2 + n := by
-  sorry
-
-example : (2 : ℕ) ^ 10 = 1024 := by
   sorry

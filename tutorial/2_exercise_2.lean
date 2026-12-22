@@ -20,12 +20,8 @@ example (n : ℕ) : n.factorial + 1 > 1 := by
 example (x y : ℝ) (h₁ : x ≤ y) (h₂ : y ≤ 3) : x ≤ 5 := by
   sorry
 
-example (a b c : ℕ) (h₁ : a < b) (h₂ : b < c) : a + 1 < c := by
-  sorry
-
 example (x : ℝ) (h : 2 * x + 1 = 7) : x = 3 := by
   sorry
 
--- Hint: first get `n.factorial > 0` with `have`, as in the worked example.
 example (n : ℕ) : n.factorial + 2 ≥ 3 := by
   sorry

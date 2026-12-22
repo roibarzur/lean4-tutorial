@@ -34,14 +34,10 @@ theorem Weekday.next_previous (d : Weekday) : d.next.previous = d := by
 theorem Weekday.previous_next (d : Weekday) : d.previous.next = d := by
   sorry
 
--- A week has seven days.
-example (d : Weekday) : d.next.next.next.next.next.next.next = d := by
-  sorry
-
 inductive Light where
   | red | yellow | green
 
--- Define the usual cycle: red, then green, then yellow, then red again.
+-- The usual cycle: red, then green, then yellow, then red again.
 def Light.next (l : Light) : Light :=
   sorry
 

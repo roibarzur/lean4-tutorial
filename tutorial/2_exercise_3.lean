@@ -22,9 +22,6 @@ example (a b : ℕ) (h : a < b) : ¬ b ≤ a := by
 example (p q : Prop) (hp : p) (hnp : ¬ p) : q := by
   sorry
 
-example (p q : Prop) : ¬ p ∧ p → q := by
-  sorry
-
 example (n : ℕ) (h₁ : n < 3) (h₂ : n > 5) : False := by
   sorry
 

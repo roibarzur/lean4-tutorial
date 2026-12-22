@@ -40,8 +40,7 @@ instance : Mergeable Stats where
 
 /- Exercises: replace each `sorry` -/
 
--- Booleans are merged with "or", written `a || b`. What is the neutral value?
--- Hint for the laws: `intro` the variables, then `cases` on each one.
+-- Booleans are merged with "or", written `a || b`.
 instance : Mergeable Bool where
   neutral := sorry
   merge a b := sorry
@@ -50,7 +49,6 @@ instance : Mergeable Bool where
   merge_neutral := by sorry
 
 -- Vectors in the plane are merged by adding them coordinate by coordinate.
--- Hint for the laws: follow the `Stats` instance above; `Int.add_assoc` is in the library.
 structure Vec where
   x : Int
   y : Int
