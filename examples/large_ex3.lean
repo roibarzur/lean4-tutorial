@@ -1,8 +1,6 @@
 /- Larger examples -/
 
-import Mathlib.Tactic
-
-set_option linter.unusedTactic false
+import Mathlib
 
 #check Nat.Prime 3
 
