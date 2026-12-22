@@ -1,5 +1,7 @@
 /- split tactic -/
 
+namespace Ex23
+
 def f (x y z : Nat) : Nat :=
   match x, y, z with
   | 5, _, _ => y
@@ -24,3 +26,5 @@ def g (xs ys : List Nat) : Nat :=
 
 example (xs ys : List Nat) (h : g xs ys = 0) : False := by
   unfold g at h; split at h <;> simp at h
+
+end Ex23

@@ -1,11 +1,11 @@
 /- Inductive Types -/
 
-inductive Tree (β : Type v) where
+inductive Tree' (β : Type v) where
   | leaf
-  | node (left : Tree β) (key : Nat) (value : β) (right : Tree β)
+  | node (left : Tree' β) (key : Nat) (value : β) (right : Tree' β)
 
-#eval Tree.node .leaf 10 true .leaf
--- Tree.node Tree.leaf 10 true Tree.leaf
+#eval Tree'.node .leaf 10 true .leaf
+-- Tree'.node Tree'.leaf 10 true Tree'.leaf
 
 inductive Vector' (α : Type u) : Nat → Type u
   | nil : Vector' α 0

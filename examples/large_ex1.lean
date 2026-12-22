@@ -1,45 +1,60 @@
-/- Larger examples -/
+import Mathlib
 
-import Mathlib.Tactic
+#check Even
 
-set_option linter.unusedTactic false
+#eval Even 2
+#eval Even 3
 
-#check Nat.Prime 3
+open Finset
 
-theorem infinite_primes :
-  ∀ (n : ℕ),
-  ∃ (p : ℕ), Nat.Prime p ∧ p > n
+lemma even_of_even_add_even
+  {n m : ℕ}
+  (hn : Even n)
+  (hm : Even m)
+  : Even (n + m)
   := by
-    -- Introduce n
-    intro n
+    unfold Even at *
+    obtain ⟨rn, hrn⟩ := hn
+    obtain ⟨rm, hrm⟩ := hm
+    use rn + rm
+    rw [hrn, hrm]
+    ring
 
-    -- Construct a new prime
-    set p : ℕ := Nat.minFac (n.factorial + 1)
+lemma even_two' : Even 2 := by
+  unfold Even
+  use 1
 
-    -- Show p is prime
-    have hp : Nat.Prime p := by
-      apply Nat.minFac_prime
-      have := Nat.factorial_pos n
-      linarith
+example : Even 4 := even_of_even_add_even even_two' even_two'
 
-    -- Provide example
-    use p, hp
+theorem even_of_sum_even
+  {ι : Type*}
+  (I : Finset ι)
+  (nums : ι → ℕ)
+  (hnums : ∀ i ∈ I, Even (nums i))
+  : Even (∑ i ∈ I, nums i)
+  := by
+    classical
+    induction I using Finset.induction_on
+    case empty =>
+      rw [sum_empty]
+      norm_num
+    case insert n I n_not_in_I even_sum_I =>
+      rw [Finset.sum_insert]
+      apply even_of_even_add_even
+      · apply hnums
+        exact mem_insert_self n I
 
-    -- It remains to show that p > n
+      · apply even_sum_I
+        intro i iI
+        apply hnums
+        exact mem_insert_of_mem iI
 
-    -- Assume p ≤ n
-    by_contra! h
+      · exact n_not_in_I
 
-    -- Then p divides n!
-    have h1 : p ∣ n.factorial := Nat.dvd_factorial hp.pos h
+example : Even 8 := by
+  have eight_eq : 8 = ∑ i : Fin 4, 2 := by rfl
+  rw [eight_eq]
 
-    -- But it also divides n! + 1
-    have h2 : p ∣ n.factorial + 1 := Nat.minFac_dvd _
-
-    -- So p divides 1
-    have : p ∣ 1 := (Nat.dvd_add_right h1).mp h2
-
-    -- But it is impossible for a prime to divide 1
-    have : ¬ p ∣ 1 := hp.not_dvd_one
-
-    contradiction
+  apply even_of_sum_even
+  intro i _
+  fin_cases i <;> exact even_two'

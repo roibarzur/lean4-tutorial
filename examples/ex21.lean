@@ -1,5 +1,7 @@
 /- Simplifier -/
 
+namespace Ex21
+
 example : (x + 0) * (0 + y * 1 + z * 0) = x * y := by
   simp
 
@@ -19,3 +21,5 @@ example (h₁ : x + 0 = x') (h₂ : y + 0 = y')
         : x + y + 0 = x' + y' := by
   simp at *
   simp [*]
+
+end Ex21

@@ -18,3 +18,5 @@ def double2 (x : Int) := 2*x
 #check double2
 -- Int → Int
 theorem double2_eq : double2 4 = 8 := rfl
+
+#print axioms double2_eq
