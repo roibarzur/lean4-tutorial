@@ -14,6 +14,39 @@ def value : List Bool → Nat
 #eval value [true, false, true]
 -- 5
 
+/- Boolean operators and pairs -/
+
+#eval true && false
+-- false ("and")
+#eval true || false
+-- true ("or")
+#eval !true
+-- false ("not")
+#eval xor true false
+-- true ("exclusive or": exactly one of the two is true)
+
+-- A pair is written `(x, y)` and its type is written with `×`.
+-- Its two parts are `.1` and `.2`
+#eval (true, false).1
+-- true
+
+/- Worked example: a half adder -/
+
+-- Adds two bits. Returns the sum bit and the carry bit.
+def halfAdder (a b : Bool) : Bool × Bool :=
+  (xor a b, a && b)
+
+#eval halfAdder true true
+-- (false, true)
+
+-- The sum bit plus twice the carry bit is the number of inputs that are `true`.
+theorem halfAdder_correct (a b : Bool) :
+    bit (halfAdder a b).1 + 2 * bit (halfAdder a b).2 = bit a + bit b := by
+  -- `cases a` splits the goal in two: one where `a` is `false`, one where it is `true`.
+  -- `<;>` applies the next tactic to every goal, so we get all four combinations.
+  -- In each one both sides compute to the same number, which `rfl` checks
+  cases a <;> cases b <;> rfl
+
 /- Part 1, by hand: a full adder -/
 
 -- Adds three bits. Returns the sum bit and the carry bit.
@@ -21,7 +54,6 @@ def value : List Bool → Nat
 def fullAdder (a b c : Bool) : Bool × Bool :=
   sorry
 
--- `p.1` and `p.2` are the two parts of a pair `p`.
 theorem fullAdder_correct (a b c : Bool) :
     bit (fullAdder a b c).1 + 2 * bit (fullAdder a b c).2 = bit a + bit b + bit c := by
   sorry
