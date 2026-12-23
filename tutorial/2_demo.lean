@@ -1,4 +1,4 @@
-/- Part 2: a demo, followed by exercises 2.1, 2.2 and 2.3 -/
+/- Part 2: a demo, followed by exercises 2.1 to 2.5 -/
 
 module
 
@@ -56,7 +56,34 @@ theorem infinite_primes :
 
 
 /- ============================================================================
-   Exercise 2.1: `intro`, `use`, `have` and `linarith`
+   Exercise 2.1: "for all" with `intro`, "there exists" with `use`
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+example : ∀ (n : ℕ), ∃ (m : ℕ), m + 1 > n := by
+  -- `intro` handles "for all": it names an arbitrary n. The goal becomes ∃ m, m + 1 > n
+  intro n
+
+  -- `use` gives the value: here m = n. The goal becomes n + 1 > n
+  use n
+
+  -- `linarith` proves goals that follow from the hypotheses by adding and comparing
+  linarith
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example : ∀ (n : ℕ), ∃ (m : ℕ), m > n := by
+  sorry
+
+example : ∀ (n : ℕ), ∃ (m : ℕ), m > 2 * n + 1 := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 2.2: adding a known fact with `have`
    ============================================================================ -/
 
 /- Reminder from the demo -/
@@ -66,33 +93,28 @@ example (n : ℕ) : n.factorial + 1 ≠ 1 := by
   -- Without a name, the new hypothesis is called `this`
   have := Nat.factorial_pos n
 
-  -- `linarith` proves goals that follow from the hypotheses by adding
-  -- and comparing. It knows nothing about factorials, so it needed the fact above
+  -- `linarith` knows nothing about factorials, so it needed the fact above
   linarith
 
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example : ∀ (n : ℕ), ∃ (m : ℕ), m > n := by
+example (n : ℕ) : n.factorial + 2 ≥ 3 := by
   sorry
 
-example (n : ℕ) : n.factorial + 2 ≥ 3 := by
+example (n m : ℕ) : n.factorial + m.factorial ≥ 2 := by
   sorry
 
 
 
 /- ============================================================================
-   Exercise 2.2: proof by contradiction
+   Exercise 2.3: reaching a contradiction
    ============================================================================ -/
 
 /- Reminder from the demo -/
 
 example (p n : ℕ) (hp : Nat.Prime p) (h1 : p ∣ n.factorial) (h2 : p ∣ n.factorial + 1) :
-    p > n := by
-  -- `by_contra!` assumes the opposite of the goal: h : p ≤ n.
-  -- The goal becomes `False`, so we now look for a contradiction
-  by_contra! h
-
+    False := by
   -- p divides both n! and n! + 1, so it divides 1
   have : p ∣ 1 := (Nat.dvd_add_right h1).mp h2
 
@@ -108,21 +130,49 @@ example (p n : ℕ) (hp : Nat.Prime p) (h1 : p ∣ n.factorial) (h2 : p ∣ n.fa
 example (p q : Prop) (hp : p) (hnp : ¬ p) : q := by
   sorry
 
-example (a b : ℕ) (h : a ≤ b) : ¬ b < a := by
+example (p n : ℕ) (hp : Nat.Prime p) (h1 : p ∣ n) (h2 : p ∣ n + 1) : p = 7 := by
   sorry
 
 
 
 /- ============================================================================
-   Exercise 2.3: using the theorem and the library lemmas from the demo
+   Exercise 2.4: proof by contradiction with `by_contra!`
    ============================================================================ -/
 
 /- Reminder from the demo -/
 
--- `infinite_primes` is proved in the demo, so it can be used like any library lemma:
--- `apply infinite_primes` proves a goal of the same shape, for any n.
--- The last three lines of its proof are a pattern worth reusing:
--- derive a fact, derive its opposite, then `contradiction`
+example (p n : ℕ) (hp : Nat.Prime p) (h : ¬ p ∣ n.factorial) : p > n := by
+  -- `by_contra!` assumes the opposite of the goal: hle : p ≤ n.
+  -- The goal becomes `False`, so we now look for a contradiction
+  by_contra! hle
+
+  -- A positive number that is at most n divides n!
+  have : p ∣ n.factorial := Nat.dvd_factorial hp.pos hle
+
+  -- This contradicts h
+  contradiction
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example (a b : ℕ) (h : ¬ a ≤ b) : a > b := by
+  sorry
+
+example (p n : ℕ) (hp : Nat.Prime p) (h1 : p ∣ n) (h2 : p ∣ n + 1) : n > 100 := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 2.5: using the theorem
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+-- `infinite_primes` is proved in the demo, so it can be used like any library lemma.
+-- `apply` matches the goal with the statement of the theorem, for a suitable n
+example : ∃ (p : ℕ), Nat.Prime p ∧ p > 5 := by
+  apply infinite_primes
 
 
 /- Exercises: replace each `sorry` with a proof -/
@@ -130,5 +180,5 @@ example (a b : ℕ) (h : a ≤ b) : ¬ b < a := by
 example : ∃ (p : ℕ), Nat.Prime p ∧ p > 100 := by
   sorry
 
-example (p n : ℕ) (hp : Nat.Prime p) (h1 : p ∣ n) (h2 : p ∣ n + 1) : False := by
+example (n : ℕ) : ∃ (p : ℕ), Nat.Prime p ∧ p > n.factorial + 1 := by
   sorry

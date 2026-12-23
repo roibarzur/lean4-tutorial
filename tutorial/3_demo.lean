@@ -1,4 +1,4 @@
-/- Part 3: a demo, followed by exercises 3.1, 3.2 and 3.3 -/
+/- Part 3: a demo, followed by exercises 3.1 to 3.5 -/
 
 module
 
@@ -200,7 +200,7 @@ theorem sqrt_prime_irrational
 
 
 /- ============================================================================
-   Exercise 3.1: rewriting in a hypothesis, and rewriting right to left
+   Exercise 3.1: rewriting in a hypothesis with `rw ... at`
    ============================================================================ -/
 
 /- Reminder from the demo -/
@@ -213,6 +213,23 @@ example (p n : ℕ) (hpn2 : p ∣ n ^ 2) (h : p ∣ n * n → p ∣ n) : p ∣ n
   apply h
   exact hpn2
 
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example (p n : ℕ) (hpn2 : p ∣ n ^ 2) : p ∣ n * n := by
+  sorry
+
+example (a b : ℕ) (h : a = b) (h2 : a ∣ 12) : b ∣ 12 := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 3.2: rewriting from right to left with `←`
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
 example (p n g : ℕ) (hg : g = p) (h : g ∣ n) : p ∣ n := by
   -- `←` uses the equation from right to left: it replaces p by g in the goal
   rw [← hg]
@@ -222,16 +239,16 @@ example (p n g : ℕ) (hg : g = p) (h : g ∣ n) : p ∣ n := by
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (p n : ℕ) (hpn2 : p ∣ n ^ 2) : p ∣ n * n := by
+example (f : ℕ → ℕ) (a b : ℕ) (h₁ : a = b) (h₂ : f a = 0) : f b = 0 := by
   sorry
 
-example (f : ℕ → ℕ) (a b : ℕ) (h₁ : a = b) (h₂ : f a = 0) : f b = 0 := by
+example (p n : ℕ) (h : p ∣ n * n) : p ∣ n ^ 2 := by
   sorry
 
 
 
 /- ============================================================================
-   Exercise 3.2: divisibility, and reusing a lemma
+   Exercise 3.3: divisibility, and reusing a lemma
    ============================================================================ -/
 
 /- Reminder from the demo -/
@@ -260,7 +277,7 @@ example (p n k : ℕ) (hp : Nat.Prime p) (h : n ^ 2 = p * k) : p ∣ n := by
 
 
 /- ============================================================================
-   Exercise 3.3: `positivity`, and splitting an "or" into cases
+   Exercise 3.4: `positivity`
    ============================================================================ -/
 
 /- Reminder from the demo -/
@@ -269,6 +286,23 @@ example (p n k : ℕ) (hp : Nat.Prime p) (h : n ^ 2 = p * k) : p ∣ n := by
 -- `(↑m : ℝ)` is the natural number m seen as a real number
 example (m n : ℕ) : (↑m : ℝ) / ↑n ≥ 0 := by
   positivity
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example (p : ℕ) : (↑p : ℝ) ≥ 0 := by
+  sorry
+
+example (m n : ℕ) : (↑m : ℝ) ^ 2 + ↑n + 1 > 0 := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 3.5: splitting an "or" into cases with `rcases`
+   ============================================================================ -/
+
+/- Reminder from the demo -/
 
 example (p n g : ℕ) (h1 : 1 ∣ n) (hp : p ∣ n) (h : g = 1 ∨ g = p) : g ∣ n := by
   -- `rcases` splits an "or" hypothesis into two cases, one goal for each.
@@ -286,8 +320,8 @@ example (p n g : ℕ) (h1 : 1 ∣ n) (hp : p ∣ n) (h : g = 1 ∨ g = p) : g �
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example (p : ℕ) : (↑p : ℝ) ≥ 0 := by
+example (p q g : ℕ) (hp : p > 0) (hq : q > 0) (h : g = p ∨ g = q) : g > 0 := by
   sorry
 
-example (p g : ℕ) (hp : p > 0) (h : g = 1 ∨ g = p) : g > 0 := by
+example (a b : ℕ) (h : a = b ∨ b = a) : a = b := by
   sorry

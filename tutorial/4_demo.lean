@@ -1,4 +1,4 @@
-/- Part 4: a demo, followed by exercises 4.1, 4.2 and 4.3 -/
+/- Part 4: a demo, followed by exercises 4.1 to 4.4 -/
 
 /- ============================================================================
    Demo: Structures and type classes: one `reduce` for many types
@@ -102,14 +102,37 @@ example (day1 day2 : List Stats) :
 
 
 /- ============================================================================
-   Exercise 4.1: structures and functions
+   Exercise 4.1: structures
    ============================================================================ -/
 
 /- Reminder from the demo -/
 
 -- `Stats` from the demo bundles two values, `count` and `total`.
--- A new value is written with `{ field := value, ... }`, and a field of `a`
--- is read with `a.count`. `Stats.join` in the demo uses both
+-- A new value is written with `{ field := value, ... }`,
+-- and a field of `a` is read with `a.count`
+def Stats.double (a : Stats) : Stats :=
+  { count := a.count * 2, total := a.total * 2 }
+
+-- `simp [Stats.double]` unfolds the definition and simplifies what is left
+example : (Stats.double { count := 2, total := 10 }).total = 20 := by
+  simp [Stats.double]
+
+
+/- Exercises: fill in the definition, then replace `by sorry` with a proof -/
+
+-- Add one more sample `x` to a summary.
+def Stats.addSample (s : Stats) (x : Nat) : Stats :=
+  sorry
+
+example : (Stats.addSample { count := 2, total := 10 } 5).total = 15 := by sorry
+
+
+
+/- ============================================================================
+   Exercise 4.2: functions on lists
+   ============================================================================ -/
+
+/- Reminder from the demo -/
 
 -- A function on lists is defined by two cases, like `reduce` in the demo:
 -- the empty list, and a first element `x` followed by the rest `xs`
@@ -122,13 +145,7 @@ example : sumAll [1, 2, 3] = 6 := by
   simp [sumAll]
 
 
-/- Exercises: fill in each definition, then replace `by sorry` with a proof -/
-
--- Add one more sample `x` to a summary.
-def Stats.addSample (s : Stats) (x : Nat) : Stats :=
-  sorry
-
-example : (Stats.addSample { count := 2, total := 10 } 5).total = 15 := by sorry
+/- Exercises: fill in the definition, then replace `by sorry` with a proof -/
 
 -- The number of elements in a list.
 def len : List Nat → Nat
@@ -140,7 +157,7 @@ example : len [7, 8, 9] = 3 := by sorry
 
 
 /- ============================================================================
-   Exercise 4.2: an instance of a class
+   Exercise 4.3: an instance of a class
    ============================================================================ -/
 
 /- Reminder from the demo -/
@@ -156,7 +173,7 @@ example : ∀ a b c : Stats, (a.join b).join c = a.join (b.join c) := by
   simp [Stats.join, Nat.add_assoc]
 
 
-/- Exercise: replace each `sorry` -/
+/- Exercises: replace each `sorry` -/
 
 -- Vectors in the plane are merged by adding them coordinate by coordinate.
 structure Vec where
@@ -173,7 +190,7 @@ instance : Mergeable Vec where
 
 
 /- ============================================================================
-   Exercise 4.3: theorems that hold for every instance
+   Exercise 4.4: theorems that hold for every instance
    ============================================================================ -/
 
 /- Reminder from the demo -/

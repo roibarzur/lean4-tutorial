@@ -1,4 +1,4 @@
-/- Part 1: a demo, followed by exercises 1.1, 1.2 and 1.3 -/
+/- Part 1: a demo, followed by exercises 1.1 to 1.4 -/
 
 module
 
@@ -166,7 +166,7 @@ example (n k : ℕ) (h : n = 2 * k) : n + n = 4 * k := by
 
 
 /- ============================================================================
-   Exercise 1.2: "there exists" with `use` and `obtain`
+   Exercise 1.2: proving "there exists" with `use`
    ============================================================================ -/
 
 /- Reminder from the demo -/
@@ -177,6 +177,23 @@ example : Even 2 := by
 
   -- `use` proves a "there exists" goal by giving the value: here r = 1
   use 1
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example : Even 6 := by
+  sorry
+
+example : ∃ (r : ℕ), r + 3 = 5 := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 1.3: using "there exists" with `obtain`
+   ============================================================================ -/
+
+/- Reminder from the demo -/
 
 example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m) := by
   -- `at *` unfolds in the hypotheses as well: hn becomes ∃ r, n = r + r
@@ -197,16 +214,16 @@ example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m) := by
 
 /- Exercises: replace each `sorry` with a proof -/
 
-example : Even 6 := by
+example {n : ℕ} (hn : Even n) : Even (n + 2) := by
   sorry
 
-example {n : ℕ} (hn : Even n) : Even (n + 2) := by
+example {n : ℕ} (h : ∃ (k : ℕ), n = 2 * k) : Even n := by
   sorry
 
 
 
 /- ============================================================================
-   Exercise 1.3: using lemmas that are already proved
+   Exercise 1.4: using lemmas that are already proved
    ============================================================================ -/
 
 /- Reminder from the demo -/
@@ -229,7 +246,8 @@ example {n : ℕ} (hn : Even n) : Even (n + 2) := by
   · exact even_two'
 
 
-/- Exercises: prove each statement using `even_of_even_add_even` and `even_two'` from the demo, without unfolding `Even` -/
+/- Exercises: prove each statement using `even_of_even_add_even` and `even_two'` from the demo,
+   without unfolding `Even` -/
 
 example : Even 6 := by
   sorry
