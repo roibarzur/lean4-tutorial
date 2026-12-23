@@ -1,92 +1,70 @@
-/- AI 2: you write the statement, the agent writes the proof -/
+/- AI 2: build a verified adder with your agent -/
 
-/- The definitions from the demo -/
+/- Bits and numbers -/
 
-structure Stats where
-  count : Nat
-  total : Nat
-deriving Repr
+-- A bit as a number.
+def bit (b : Bool) : Nat :=
+  if b then 1 else 0
 
-def Stats.ofSample (x : Nat) : Stats :=
-  { count := 1, total := x }
+-- A list of bits as a number, lowest bit first.
+def value : List Bool → Nat
+  | [] => 0
+  | b :: bs => bit b + 2 * value bs
 
-def Stats.join (a b : Stats) : Stats :=
-  { count := a.count + b.count, total := a.total + b.total }
+#eval value [true, false, true]
+-- 5
 
-class Mergeable (α : Type) where
-  neutral : α
-  merge : α → α → α
-  merge_assoc : ∀ a b c : α, merge (merge a b) c = merge a (merge b c)
-  neutral_merge : ∀ a : α, merge neutral a = a
-  merge_neutral : ∀ a : α, merge a neutral = a
+/- Part 1, by hand: a full adder -/
 
-open Mergeable
+-- Adds three bits. Returns the sum bit and the carry bit.
+-- Once it is written, `#eval fullAdder true true false` should print `(false, true)`.
+def fullAdder (a b c : Bool) : Bool × Bool :=
+  sorry
 
-instance : Mergeable Nat where
-  neutral := 0
-  merge a b := a + b
-  merge_assoc := Nat.add_assoc
-  neutral_merge := Nat.zero_add
-  merge_neutral := Nat.add_zero
+-- `p.1` and `p.2` are the two parts of a pair `p`.
+theorem fullAdder_correct (a b c : Bool) :
+    bit (fullAdder a b c).1 + 2 * bit (fullAdder a b c).2 = bit a + bit b + bit c := by
+  sorry
 
-instance {α : Type} : Mergeable (List α) where
-  neutral := []
-  merge xs ys := xs ++ ys
-  merge_assoc := List.append_assoc
-  neutral_merge := List.nil_append
-  merge_neutral := List.append_nil
+/- Part 2: an adder for numbers of any length -/
 
-instance : Mergeable Stats where
-  neutral := { count := 0, total := 0 }
-  merge := Stats.join
-  merge_assoc := by
-    intro a b c
-    simp [Stats.join, Nat.add_assoc]
-  neutral_merge := by
-    intro a
-    simp [Stats.join]
-  merge_neutral := by
-    intro a
-    simp [Stats.join]
-
-def reduce {α : Type} [Mergeable α] : List α → α
-  | [] => neutral
-  | x :: xs => merge x (reduce xs)
-
-/- Functions on lists that you will need -/
-
-#eval [4, 6, 11].map Stats.ofSample
--- [{ count := 1, total := 4 }, { count := 1, total := 6 }, { count := 1, total := 11 }]
-#eval [4, 6, 11].length
--- 3
-#eval [4, 6, 11].sum
--- 21
-#eval [4, 6, 11].reverse
--- [11, 6, 4]
+-- Adds two numbers given as lists of bits. Your agent will write it.
+def rippleAdd (xs ys : List Bool) : List Bool :=
+  sorry
 
 /-
-The task
+1. By hand, state the theorem `rippleAdd_correct` below this comment: the value of
+   `rippleAdd xs ys` is the sum of the values of `xs` and `ys`. Give it `by sorry` as its proof.
 
-1. Write this claim below as a Lean theorem, with `by sorry` as its proof:
+2. Give your agent this prompt:
 
-     For every list `xs` of numbers, reducing `xs.map Stats.ofSample` gives the summary
-     whose count is the length of `xs` and whose total is the sum of `xs`.
+     In tutorial/6_ai.lean, write `rippleAdd` and prove `rippleAdd_correct`. Build `rippleAdd`
+     from `fullAdder`, one bit at a time; do not convert the lists to numbers. Do not change
+     `fullAdder` or the statement of any theorem, do not use `sorry`, and do not add axioms.
+     Check your work with the lean-lsp tools instead of compiling the file, and continue
+     until the file has no errors and no warnings.
 
-   Your agent may explain an error message to you, but the statement must be your own.
+3. Add 5 and 6 with `#eval`, using `value` to read the result.
+4. Add `#print axioms rippleAdd_correct`. It must not list `sorryAx`.
+5. Check that your statement is unchanged, for example with `git diff`.
+6. Read `rippleAdd`. How does the carry get from one bit to the next?
+-/
 
-2. Run `git add tutorial/6_ai.lean`. From now on, `git diff` shows only what changes after this point.
+/- Part 3: a multiplier -/
 
-3. Give your agent this prompt, with the name of your theorem filled in:
+/-
+1. By hand, write the first line of a function `multiply` with `sorry` as its body,
+   and state the theorem `multiply_correct`.
+2. Ask your agent to write `multiply` from `rippleAdd` and to prove the theorem.
+   Write the prompt yourself.
+3. Check the result as in part 2.
+-/
 
-     Prove `<your theorem>` in tutorial/6_ai.lean. Do not change the statement,
-     do not use `sorry`, and do not add axioms. Compile the file with
-     `lake env lean tutorial/6_ai.lean` after every change, and continue until
-     it compiles with no errors and no warnings.
+/- Part 4: change the design, keep the theorems -/
 
-4. Add `#print axioms <your theorem>` after the proof. It must not list `sorryAx`.
-5. Run `git diff tutorial/6_ai.lean`. The statement must be unchanged.
+/-
+Ask your agent to rewrite `fullAdder` using only the gate below, without changing the
+statement of any theorem. Which proofs did it have to change?
 
-Extra: do the same with this claim.
-
-     For every mergeable type, reducing a reversed list gives the same result as reducing the list.
+    def nand (a b : Bool) : Bool := !(a && b)
 -/

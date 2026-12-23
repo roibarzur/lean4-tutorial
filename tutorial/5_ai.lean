@@ -9,16 +9,18 @@ open Finset
 /-
 The task
 
+Your agent needs the lean-lsp MCP server: https://github.com/oOo0oOo/lean-lsp-mcp
+
 1. Give your agent this prompt:
 
      Prove `sum_first_odds` in tutorial/5_ai.lean. Do not change the statement,
-     do not use `sorry`, and do not add axioms. Compile the file with
-     `lake env lean tutorial/5_ai.lean` after every change, and continue until
-     it compiles with no errors and no warnings.
+     do not use `sorry`, and do not add axioms. Check your work with the lean-lsp
+     tools instead of compiling the file, and continue until the file has no
+     errors and no warnings.
 
-2. Watch how it works: it edits the file, compiles it, reads the errors, and edits again.
+2. Watch how it works: it edits the file, asks Lean for the errors and the goal, and edits again.
 3. Look at the output of `#print axioms` at the end of this file. It must not list `sorryAx`.
-4. Run `git diff tutorial/5_ai.lean`. The statement must be unchanged.
+4. Check that the statement is unchanged, for example with `git diff`.
 5. Read the proof. What does each tactic do?
 -/
 
