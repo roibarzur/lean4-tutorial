@@ -1,5 +1,7 @@
 /- AI 2: build a verified adder with your agent -/
 
+-- From here on you write the prompts yourself.
+
 /- Bits and numbers -/
 
 -- A bit as a number.
@@ -47,7 +49,17 @@ theorem halfAdder_correct (a b : Bool) :
   -- In each one both sides compute to the same number, which `rfl` checks
   cases a <;> cases b <;> rfl
 
-/- Part 1: a full adder -/
+
+
+/- ============================================================================
+   Part 1: a full adder
+   ============================================================================ -/
+
+/-
+1. By hand, write `fullAdder`.
+2. Have your agent prove `fullAdder_correct`, or show you inputs for which it fails.
+3. If your adder was wrong, correct it by hand and ask again.
+-/
 
 -- Adds three bits: one bit from each number, and the carry from the position before.
 -- Returns the sum bit and the carry bit.
@@ -59,57 +71,47 @@ theorem fullAdder_correct (a b c : Bool) :
     bit (fullAdder a b c).1 + 2 * bit (fullAdder a b c).2 = bit a + bit b + bit c := by
   sorry
 
+
+
+/- ============================================================================
+   Part 2: an adder for numbers of any length
+   ============================================================================ -/
+
 /-
-1. By hand, write `fullAdder`.
-
-2. Give your agent this prompt:
-
-     Prove `fullAdder_correct` in tutorial/6_ai.lean. Do not change `fullAdder` or the
-     statement, do not use `sorry`, and do not add axioms. If the statement is false,
-     do not prove it: tell me the inputs for which it fails. Check your work with the
-     lean-lsp tools instead of compiling the file.
-
-3. If your adder was wrong, correct it by hand and ask again.
+1. By hand, state the theorem `rippleAdd_correct` after `rippleAdd`: the value of
+   `rippleAdd xs ys` is the sum of the values of `xs` and `ys`. Give it `by sorry` as its proof.
+2. Have your agent write `rippleAdd` and prove your theorem. `rippleAdd` must be built from
+   `fullAdder`, one bit at a time, and not by converting the lists to numbers.
+3. Add 5 and 6 with `#eval`, using `value` to read the result.
+4. Check the result as in `5_ai.lean`: no `sorryAx`, and your statement is unchanged.
+5. Read `rippleAdd`. How does the carry get from one bit to the next?
 -/
-
-/- Part 2: an adder for numbers of any length -/
 
 -- Adds two numbers given as lists of bits. Your agent will write it.
 def rippleAdd (xs ys : List Bool) : List Bool :=
   sorry
 
-/-
-1. By hand, state the theorem `rippleAdd_correct` below this comment: the value of
-   `rippleAdd xs ys` is the sum of the values of `xs` and `ys`. Give it `by sorry` as its proof.
 
-2. Give your agent this prompt:
 
-     In tutorial/6_ai.lean, write `rippleAdd` and prove `rippleAdd_correct`. Build `rippleAdd`
-     from `fullAdder`, one bit at a time; do not convert the lists to numbers. Do not change
-     `fullAdder` or the statement of any theorem, do not use `sorry`, and do not add axioms.
-     Check your work with the lean-lsp tools instead of compiling the file, and continue
-     until the file has no errors and no warnings.
-
-3. Add 5 and 6 with `#eval`, using `value` to read the result.
-4. Add `#print axioms rippleAdd_correct`. It must not list `sorryAx`.
-5. Check that your statement is unchanged, for example with `git diff`.
-6. Read `rippleAdd`. How does the carry get from one bit to the next?
--/
-
-/- Part 3: a multiplier -/
+/- ============================================================================
+   Part 3: a multiplier
+   ============================================================================ -/
 
 /-
 1. By hand, write the first line of a function `multiply` with `sorry` as its body,
    and state the theorem `multiply_correct`.
-2. Ask your agent to write `multiply` from `rippleAdd` and to prove the theorem.
-   Write the prompt yourself.
+2. Have your agent write `multiply` from `rippleAdd` and prove your theorem.
 3. Check the result as in part 2.
 -/
 
-/- Part 4: change the design, keep the theorems -/
+
+
+/- ============================================================================
+   Part 4: change the design, keep the theorems
+   ============================================================================ -/
 
 /-
-Ask your agent to rewrite `fullAdder` using only the gate below, without changing the
+Have your agent rewrite `fullAdder` using only the gate below, without changing the
 statement of any theorem. Which proofs did it have to change?
 
     def nand (a b : Bool) : Bool := !(a && b)
