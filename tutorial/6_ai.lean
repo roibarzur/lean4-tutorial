@@ -47,9 +47,10 @@ theorem halfAdder_correct (a b : Bool) :
   -- In each one both sides compute to the same number, which `rfl` checks
   cases a <;> cases b <;> rfl
 
-/- Part 1, by hand: a full adder -/
+/- Part 1: a full adder -/
 
--- Adds three bits. Returns the sum bit and the carry bit.
+-- Adds three bits: one bit from each number, and the carry from the position before.
+-- Returns the sum bit and the carry bit.
 -- Once it is written, `#eval fullAdder true true false` should print `(false, true)`.
 def fullAdder (a b c : Bool) : Bool × Bool :=
   sorry
@@ -57,6 +58,19 @@ def fullAdder (a b c : Bool) : Bool × Bool :=
 theorem fullAdder_correct (a b c : Bool) :
     bit (fullAdder a b c).1 + 2 * bit (fullAdder a b c).2 = bit a + bit b + bit c := by
   sorry
+
+/-
+1. By hand, write `fullAdder`.
+
+2. Give your agent this prompt:
+
+     Prove `fullAdder_correct` in tutorial/6_ai.lean. Do not change `fullAdder` or the
+     statement, do not use `sorry`, and do not add axioms. If the statement is false,
+     do not prove it: tell me the inputs for which it fails. Check your work with the
+     lean-lsp tools instead of compiling the file.
+
+3. If your adder was wrong, correct it by hand and ask again.
+-/
 
 /- Part 2: an adder for numbers of any length -/
 
