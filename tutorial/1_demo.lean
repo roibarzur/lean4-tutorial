@@ -1,8 +1,17 @@
-/- Larger examples -/
+/- Part 1: a demo, followed by exercises 1.1, 1.2 and 1.3 -/
 
 module
 
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+
+/- ============================================================================
+   Demo: sums of even numbers are even
+   ============================================================================ -/
 
 -- `Even` is defined in the library: `Even a` means `∃ r, a = r + r`
 #check Even
@@ -127,3 +136,103 @@ example : Even 8 := by
 
   -- Check each of the four values of i: the number is always 2, which is even
   fin_cases i <;> exact even_two'
+
+
+
+/- ============================================================================
+   Exercise 1.1: rewriting with `rw`, finishing with `ring`
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+example (n m rn rm : ℕ) (hrn : n = rn + rn) (hrm : m = rm + rm) :
+    n + m = rn + rm + (rn + rm) := by
+  -- `rw [h]` uses an equation `h : a = b` to replace `a` by `b` in the goal.
+  -- Here it replaces n by rn + rn, and then m by rm + rm
+  rw [hrn, hrm]
+
+  -- `ring` proves an equality that follows from the rules of arithmetic
+  ring
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example (a b c : ℕ) (h₁ : a = b) (h₂ : b = c) : a = c := by
+  sorry
+
+example (n k : ℕ) (h : n = 2 * k) : n + n = 4 * k := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 1.2: "there exists" with `use` and `obtain`
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+example : Even 2 := by
+  -- `unfold` replaces a name by its definition: the goal becomes ∃ r, 2 = r + r
+  unfold Even
+
+  -- `use` proves a "there exists" goal by giving the value: here r = 1
+  use 1
+
+example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m) := by
+  -- `at *` unfolds in the hypotheses as well: hn becomes ∃ r, n = r + r
+  unfold Even at *
+
+  -- `obtain` unpacks a "there exists" hypothesis:
+  -- rn is the value, and hrn : n = rn + rn is what we know about it
+  obtain ⟨rn, hrn⟩ := hn
+  obtain ⟨rm, hrm⟩ := hm
+
+  -- The value we give may be built from the ones we unpacked
+  use rn + rm
+
+  -- Substitute n and m, then finish by arithmetic
+  rw [hrn, hrm]
+  ring
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example : Even 6 := by
+  sorry
+
+example {n : ℕ} (hn : Even n) : Even (n + 2) := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 1.3: using lemmas that are already proved
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+-- A lemma works like a function: given proofs of its hypotheses, it returns a proof
+-- of its conclusion. `exact` closes the goal with such a proof.
+-- Here n = 2 and m = 2, and Lean accepts 2 + 2 as 4
+example : Even 4 := by
+  exact even_of_even_add_even even_two' even_two'
+
+example {n : ℕ} (hn : Even n) : Even (n + 2) := by
+  -- `apply` works backwards: the goal matches the conclusion of the lemma,
+  -- so it is replaced by the lemma's hypotheses, one goal for each
+  apply even_of_even_add_even
+
+  -- First goal: Even n
+  · exact hn
+
+  -- Second goal: Even 2
+  · exact even_two'
+
+
+/- Exercises: prove each statement using `even_of_even_add_even` and `even_two'` from the demo, without unfolding `Even` -/
+
+example : Even 6 := by
+  sorry
+
+example {n m : ℕ} (hn : Even n) (hm : Even m) : Even (n + m + 2) := by
+  sorry

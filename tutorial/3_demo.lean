@@ -1,8 +1,17 @@
-/- Larger examples -/
+/- Part 3: a demo, followed by exercises 3.1, 3.2 and 3.3 -/
 
 module
 
-import Mathlib
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+
+/- ============================================================================
+   Demo: the square root of a prime is irrational
+   ============================================================================ -/
 
 #check Nat.Prime 3
 
@@ -187,3 +196,98 @@ theorem sqrt_prime_irrational
         simp at h
         symm
         simpa
+
+
+
+/- ============================================================================
+   Exercise 3.1: rewriting in a hypothesis, and rewriting right to left
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+example (p n : ℕ) (hpn2 : p ∣ n ^ 2) (h : p ∣ n * n → p ∣ n) : p ∣ n := by
+  -- `at` rewrites in a hypothesis instead of the goal.
+  -- `pow_two` is the library fact n ^ 2 = n * n, so hpn2 becomes p ∣ n * n
+  rw [pow_two] at hpn2
+
+  apply h
+  exact hpn2
+
+example (p n g : ℕ) (hg : g = p) (h : g ∣ n) : p ∣ n := by
+  -- `←` uses the equation from right to left: it replaces p by g in the goal
+  rw [← hg]
+
+  exact h
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example (p n : ℕ) (hpn2 : p ∣ n ^ 2) : p ∣ n * n := by
+  sorry
+
+example (f : ℕ → ℕ) (a b : ℕ) (h₁ : a = b) (h₂ : f a = 0) : f b = 0 := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 3.2: divisibility, and reusing a lemma
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+-- `dvd_of_dvd_square` from the demo: if a prime divides a square,
+-- it divides the number itself
+example (p m' n' : ℕ) (hp : Nat.Prime p) (h_reduced : m' ^ 2 = p * n' ^ 2) : p ∣ m' := by
+  -- `p ∣ a` means "a = p * c for some c". To prove it, give c and the equation
+  -- inside `⟨ ⟩`: here c = n' ^ 2, and h_reduced is the equation
+  have hpm2 : p ∣ m' ^ 2 := ⟨n' ^ 2, h_reduced⟩
+
+  -- Use the lemma: give it the two facts it needs
+  have hpm : p ∣ m' := dvd_of_dvd_square hp hpm2
+
+  exact hpm
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example (p m k : ℕ) (h : m = p * k) : p ∣ m := by
+  sorry
+
+example (p n k : ℕ) (hp : Nat.Prime p) (h : n ^ 2 = p * k) : p ∣ n := by
+  sorry
+
+
+
+/- ============================================================================
+   Exercise 3.3: `positivity`, and splitting an "or" into cases
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+-- `positivity` proves that an expression is positive or nonnegative.
+-- `(↑m : ℝ)` is the natural number m seen as a real number
+example (m n : ℕ) : (↑m : ℝ) / ↑n ≥ 0 := by
+  positivity
+
+example (p n g : ℕ) (h1 : 1 ∣ n) (hp : p ∣ n) (h : g = 1 ∨ g = p) : g ∣ n := by
+  -- `rcases` splits an "or" hypothesis into two cases, one goal for each.
+  -- In both cases the fact we get is called hg
+  rcases h with (hg | hg)
+
+  -- First case: hg : g = 1
+  · rw [hg]
+    exact h1
+
+  -- Second case: hg : g = p
+  · rw [hg]
+    exact hp
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example (p : ℕ) : (↑p : ℝ) ≥ 0 := by
+  sorry
+
+example (p g : ℕ) (hp : p > 0) (h : g = 1 ∨ g = p) : g > 0 := by
+  sorry

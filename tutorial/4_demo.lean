@@ -1,4 +1,8 @@
-/- Structures and type classes: one `reduce` for many types -/
+/- Part 4: a demo, followed by exercises 4.1, 4.2 and 4.3 -/
+
+/- ============================================================================
+   Demo: Structures and type classes: one `reduce` for many types
+   ============================================================================ -/
 
 /- 1. A structure bundles several pieces of data into one type -/
 
@@ -94,3 +98,100 @@ theorem reduce_append {α : Type} [Mergeable α] (xs ys : List α) :
 example (day1 day2 : List Stats) :
     reduce (day1 ++ day2) = (reduce day1).join (reduce day2) :=
   reduce_append day1 day2
+
+
+
+/- ============================================================================
+   Exercise 4.1: structures and functions
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+-- `Stats` from the demo bundles two values, `count` and `total`.
+-- A new value is written with `{ field := value, ... }`, and a field of `a`
+-- is read with `a.count`. `Stats.join` in the demo uses both
+
+-- A function on lists is defined by two cases, like `reduce` in the demo:
+-- the empty list, and a first element `x` followed by the rest `xs`
+def sumAll : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + sumAll xs
+
+-- `simp [sumAll]` unfolds the definition and simplifies what is left
+example : sumAll [1, 2, 3] = 6 := by
+  simp [sumAll]
+
+
+/- Exercises: fill in each definition, then replace `by sorry` with a proof -/
+
+-- Add one more sample `x` to a summary.
+def Stats.addSample (s : Stats) (x : Nat) : Stats :=
+  sorry
+
+example : (Stats.addSample { count := 2, total := 10 } 5).total = 15 := by sorry
+
+-- The number of elements in a list.
+def len : List Nat → Nat
+  | [] => sorry
+  | _ :: xs => sorry
+
+example : len [7, 8, 9] = 3 := by sorry
+
+
+
+/- ============================================================================
+   Exercise 4.2: an instance of a class
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+-- An instance gives the two operations for one type and proves the three laws for it,
+-- like `instance : Mergeable Stats` in the demo. This is the first law of that instance:
+example : ∀ a b c : Stats, (a.join b).join c = a.join (b.join c) := by
+  -- The law starts with "for all a b c": `intro` names them
+  intro a b c
+
+  -- Unfold `Stats.join`; what is left is the library fact
+  -- `Nat.add_assoc : a + b + c = a + (b + c)`, once for each field
+  simp [Stats.join, Nat.add_assoc]
+
+
+/- Exercise: replace each `sorry` -/
+
+-- Vectors in the plane are merged by adding them coordinate by coordinate.
+structure Vec where
+  x : Nat
+  y : Nat
+
+instance : Mergeable Vec where
+  neutral := sorry
+  merge a b := sorry
+  merge_assoc := by sorry
+  neutral_merge := by sorry
+  merge_neutral := by sorry
+
+
+
+/- ============================================================================
+   Exercise 4.3: theorems that hold for every instance
+   ============================================================================ -/
+
+/- Reminder from the demo -/
+
+-- `[Mergeable α]` reads: "for any type α that has a Mergeable instance".
+-- This is the first case of `reduce_append` from the demo
+example {α : Type} [Mergeable α] (ys : List α) :
+    reduce ([] ++ ys) = merge (reduce []) (reduce ys) := by
+  -- `simp [...]` unfolds `reduce` and rewrites with the law `neutral_merge`.
+  -- The list may also contain other laws, and theorems such as `reduce_append`
+  simp [reduce, neutral_merge]
+
+
+/- Exercises: replace each `sorry` with a proof -/
+
+example {α : Type} [Mergeable α] (a : α) : reduce [a] = a := by
+  sorry
+
+example {α : Type} [Mergeable α] (xs : List α) (a : α) :
+    reduce (xs ++ [a]) = merge (reduce xs) a := by
+  sorry
